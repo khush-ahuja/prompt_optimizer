@@ -1,0 +1,72 @@
+[
+    {
+        "timestamp": 1772463115.0100706,
+        "task": "Sentiment",
+        "optimizer": "copro",
+        "baseline_score": 0.95,
+        "optimized_score": 0.95,
+        "improvement": 0.0,
+        "runtime_seconds": 744.94,
+        "dataset_size": 20
+    },
+    {
+        "timestamp": 1772463490.6677523,
+        "task": "Extraction",
+        "optimizer": "copro",
+        "baseline_score": 1.0,
+        "optimized_score": 1.0,
+        "improvement": 0.0,
+        "runtime_seconds": 299.33,
+        "dataset_size": 3
+    },
+    {
+        "timestamp": 1772467318.21348,
+        "task": "Sentiment",
+        "optimizer": "bootstrap",
+        "baseline_score": 0.95,
+        "optimized_score": 0.5,
+        "improvement": -0.45,
+        "runtime_seconds": 427.71,
+        "dataset_size": 20
+    },
+    {
+        "timestamp": 1772471642.3226845,
+        "task": "Sentiment",
+        "optimizer": "bootstrap",
+        "baseline_score": 0.95,
+        "optimized_score": 0.5,
+        "improvement": -0.45,
+        "runtime_seconds": 559.34,
+        "dataset_size": 20
+    },
+    {
+        "timestamp": 1772473665.8445675,
+        "task": "Sentiment",
+        "optimizer": "bootstrap",
+        "baseline_score": 1.0,
+        "optimized_score": 0.5,
+        "improvement": -0.5,
+        "runtime_seconds": 513.7,
+        "dataset_size": 20
+    },
+    {
+        "timestamp": 1772515453.8142827,
+        "task": "Sentiment",
+        "optimizer": "copro",
+        "baseline_score": 0.95,
+        "optimized_score": 0.95,
+        "improvement": 0.0,
+        "runtime_seconds": 631.49,
+        "dataset_size": 20
+    },
+    {
+        "timestamp": 1772515754.7723403,
+        "task": "Extraction",
+        "optimizer": "copro",
+        "baseline_score": 1.0,
+        "optimized_score": 1.0,
+        "improvement": 0.0,
+        "runtime_seconds": 230.44,
+        "dataset_size": 3
+    }
+]

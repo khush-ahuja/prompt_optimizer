@@ -1,0 +1,7 @@
+model:
+  name: llama3:8b
+
+optimization:
+  strategy: copro
+
+benchmark_mode: false
