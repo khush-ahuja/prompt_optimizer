@@ -1,360 +1,194 @@
-\# Prompt Optimization Framework
+# Generic Automated Prompt Optimization Component
 
+A reusable, architecture-driven prompt optimization component designed to automatically improve LLM prompts without manual intervention.
 
+This system removes the traditional manual prompt-editing loop and replaces it with automated evaluation and iterative optimization.
 
-A modular prompt optimization framework built with \*\*DSPy\*\* and \*\*Ollama\*\*, featuring automated evaluation, strategy selection, and experiment logging.
-
-
-
-This project demonstrates structured prompt optimization using COPRO while maintaining clean, extensible architecture suitable for experimentation and research.
-
-
+The goal is to build a generic, deployable module that can plug into any LLM-based application with minimal customization.
 
 ---
 
+## 🎯 Core Objective
 
+Traditional workflow:
 
-\## 🚀 Features
+1. Write a prompt  
+2. Test it  
+3. Manually modify if performance is low  
+4. Retest  
+5. Repeat  
 
+This component eliminates manual step 3.
 
+Instead, it:
 
-\- 🔧 Config-driven architecture
-
-\- 🤖 Local LLM integration via Ollama
-
-\- 🧠 DSPy COPRO optimization
-
-\- 📊 Baseline vs optimized evaluation
-
-\- 📝 Structured experiment logging (JSON)
-
-\- 🔀 Strategy auto-selection layer
-
-\- 🧱 Modular task design (plug-and-play tasks)
-
-\- 🔐 Secure GitHub SSH integration
-
-
+- Accepts an input-output signature  
+- Uses a dataset for evaluation  
+- Measures performance using defined metrics  
+- Automatically improves prompts  
+- Iteratively searches for better prompt variants  
+- Works across multiple task types  
+- Requires minimal use-case-specific changes  
 
 ---
 
+## 🚀 Key Capabilities
 
+- 🔁 Automated prompt optimization (no manual editing loop)
+- 🧠 Iterative search using DSPy COPRO
+- 📊 Baseline vs optimized performance evaluation
+- 🔍 Metric-driven improvement validation
+- 🔧 Config-driven architecture
+- 🧱 Modular, plug-and-play task integration
+- 📈 Structured experiment logging
+- 🔀 Strategy abstraction layer
+- 🔌 LLM-agnostic design (currently integrated with Ollama; extendable to NVIDIA endpoints / APIs)
 
-\## 🏗 Project Structure
+---
 
+## 🏗 Architecture Overview
 
+The system is designed as a reusable component rather than a task-specific script.
 
 ```
-
-prompt\_optimizer/
-
+prompt_optimizer/
 │
-
 ├── core/
-
-│   ├── engine.py
-
-│   ├── config\_loader.py
-
-│   └── strategy\_selector.py
-
+│   ├── engine.py                # Generic optimization engine
+│   ├── config_loader.py         # Config-driven behavior
+│   └── strategy_selector.py     # Strategy abstraction layer
 │
-
-├── tasks/
-
-│   ├── sentiment\_task.py
-
-│   └── extraction\_task.py
-
+├── tasks/                       # Plug-in task modules
+│   ├── sentiment_task.py
+│   └── extraction_task.py
 │
-
 ├── evaluation/
-
-│   └── experiment\_logger.py
-
+│   └── experiment_logger.py     # Structured logging
 │
-
 ├── llm/
-
-│   └── ollama\_lm.py
-
+│   └── ollama_lm.py             # LLM integration layer
 │
-
 ├── configs/
-
-│   └── config.yaml
-
+│   └── config.yaml              # Externalized configuration
 │
-
-└── main.py
-
+└── main.py                      # Orchestration entry point
 ```
 
+### Architectural Principles
 
+- Not hardcoded to a single problem
+- Not tied to a specific dataset
+- Minimal customization required for new tasks
+- Clear separation of:
+  - Optimization logic
+  - Task definition
+  - Evaluation
+  - LLM integration
 
 ---
 
+## 🧠 How the Component Works
 
+1. Load task signature and dataset  
+2. Establish baseline performance  
+3. Run iterative prompt optimization  
+4. Evaluate each candidate using defined metrics  
+5. Select best-performing prompt  
+6. Log results for traceability  
 
-\## 🧠 How It Works
-
-
-
-1\. Load configuration from YAML  
-
-2\. Load modular tasks (Sentiment / Extraction)  
-
-3\. Auto-select optimization strategy  
-
-4\. Compute baseline performance  
-
-5\. Run COPRO prompt optimization  
-
-6\. Evaluate optimized prompt  
-
-7\. Log experiment results  
-
-
+The system treats optimization as a reusable pipeline rather than manual experimentation.
 
 ---
 
-
-
-\## 📊 Example Output
-
-
+## 📊 Example Optimization Flow
 
 ```
-
-===== STRATEGY AUTO-SELECTION ENABLED =====
-
-
-
-===== Running Task: Sentiment =====
-
-Strategy: copro
-
 Baseline Accuracy: 0.95
 
-
-
 Iteration Depth: 1/3
-
 Average Metric: 20 / 20 (100%)
 
-
+Iteration Depth: 2/3
+Average Metric: 19 / 20 (95%)
 
 Optimized Accuracy: 0.95
-
 ```
 
+---
 
+## 🔬 Current Optimization Strategy
+
+- **COPRO (DSPy)** – Iterative prompt search and evaluation  
+
+Bootstrap was evaluated but disabled due to instability with structured outputs from local LLMs.
+
+The architecture supports adding additional optimization strategies.
 
 ---
 
+## 🔌 LLM Integration
 
+Currently integrated with:
 
-\## ⚙️ Installation
+- Ollama (local LLM execution)
 
+Designed to be extended for:
 
+- NVIDIA endpoints
+- External LLM APIs
+- Enterprise model gateways
 
-\### 1️⃣ Clone the repository
-
-
-
-```bash
-
-git clone https://github.com/khush-ahuja/prompt\_optimizer.git
-
-cd prompt\_optimizer
-
-```
-
-
-
-\### 2️⃣ Create a virtual environment
-
-
-
-```bash
-
-python -m venv venv
-
-venv\\Scripts\\activate
-
-```
-
-
-
-\### 3️⃣ Install dependencies
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-\### 4️⃣ Install and run Ollama
-
-
-
-Download Ollama from:  
-
-https://ollama.com
-
-
-
-Pull a model:
-
-
-
-```bash
-
-ollama pull llama3:8b
-
-```
-
-
-
-Make sure Ollama is running before executing the framework.
-
-
+The optimization engine is separated from the LLM provider, enabling deployment flexibility.
 
 ---
 
+## 📈 Experiment Logging
 
+Each run records:
 
-\## ▶️ Run the Framework
+- Task name
+- Baseline score
+- Optimized score
+- Improvement
+- Runtime
+- Dataset size
+- Strategy used
 
-
-
-```bash
-
-python main.py
-
-```
-
-
-
----
-
-
-
-\## 📈 Experiment Logging
-
-
-
-Each run logs:
-
-
-
-\- Timestamp
-
-\- Task name
-
-\- Optimizer used
-
-\- Baseline score
-
-\- Optimized score
-
-\- Improvement
-
-\- Runtime
-
-\- Dataset size
-
-
+This enables reproducibility and benchmarking.
 
 ---
 
+## 🛠 Tech Stack
 
-
-\## 🔬 Optimization Strategy
-
-
-
-Currently implemented:
-
-
-
-\- \*\*COPRO (DSPy)\*\*
-
-
-
-Bootstrap was evaluated but disabled due to instability with structured JSON output from local LLMs.
-
-
+- Python
+- DSPy
+- Ollama (extendable to NVIDIA APIs)
+- YAML configuration
+- JSON experiment logging
+- Git (SSH-based workflow)
 
 ---
 
+## 🎯 Vision
 
+The long-term objective is to evolve this into an independent, reusable component that:
 
-\## 🎯 Future Improvements
+- Can be integrated into any LLM-based workflow
+- Automatically improves prompt performance
+- Requires minimal engineering intervention
+- Is deployable across teams and use cases
 
-
-
-\- Convergence tracking visualization
-
-\- Token / cost telemetry
-
-\- Harder benchmark datasets
-
-\- Multi-model comparison
-
-\- Failure case analysis
-
-\- Prompt diff tracking
-
-
+Designed with the intention of becoming an organization-wide optimization utility.
 
 ---
 
-
-
-\## 🛠 Tech Stack
-
-
-
-\- Python
-
-\- DSPy
-
-\- Ollama
-
-\- YAML
-
-\- JSON logging
-
-\- Git + GitHub (SSH)
-
-
-
----
-
-
-
-\## 📌 Author
-
-
+## 📌 Author
 
 Khush Ahuja  
-
 GitHub: https://github.com/khush-ahuja
-
-
 
 ---
 
+## 📜 License
 
-
-\## 📜 License
-
-
-
-This project is for educational and research purposes.
-
+For research and internal development purposes.
